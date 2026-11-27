@@ -1,20 +1,47 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profil Siswa RPL</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
   <main class="kartu">
-    <div class="avatar">RPL</div>
+    <span class="badge">Rekayasa Perangkat Lunak</span>
+
+    <div class="avatar-wrapper">
+      <div class="avatar">RPL</div>
+    </div>
+
     <h1>Nama Siswa</h1>
     <p class="peran">Peserta Didik Rekayasa Perangkat Lunak</p>
-    <p>Saya sedang belajar membuat website dan menggunakan Git.</p>
-    <button id="tombolSalam">Klik untuk menyapa</button>
-    <p id="pesan"></p>
+    <p class="deskripsi">
+      Saya sedang belajar membuat website dan menggunakan Git untuk mengelola versi kode dengan rapi.
+    </p>
+
+    <div class="skills">
+      <span>HTML & CSS</span>
+      <span>JavaScript</span>
+      <span>Git & GitHub</span>
+    </div>
+
+    <button type="button" id="tombolSalam" class="tombol">
+      Klik untuk menyapa
+    </button>
+
+    <p id="pesan" class="pesan" role="status" aria-live="polite"></p>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>

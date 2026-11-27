@@ -1,125 +1,200 @@
-/* Mengimpor font modern dari Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:root {
+  --bg-start: #ecfdf5;
+  --bg-end: #eff6ff;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --primary: #15803d;
+  --primary-dark: #166534;
+  --primary-light: #dcfce7;
+  --border-soft: rgba(15, 23, 42, 0.08);
+}
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    /* Gradasi latar belakang yang lebih hidup dan modern */
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* Desain Kartu Utama */
+/* Dekorasi cahaya latar belakang */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  background: rgba(34, 197, 94, 0.22);
+  top: -80px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 360px;
+  height: 360px;
+  background: rgba(59, 130, 246, 0.18);
+  bottom: -100px;
+  right: -100px;
+}
+
 .kartu {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    width: 100%;
-    max-width: 380px;
-    padding: 40px 30px;
-    border-radius: 24px;
-    text-align: center;
-    /* Bayangan berlapis agar kartu terlihat melayang */
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 
-                0 0 0 1px rgba(255, 255, 255, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow:
+    0 20px 45px -15px rgba(15, 23, 42, 0.12),
+    0 4px 12px -4px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .kartu:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  transform: translateY(-4px);
+  box-shadow:
+    0 26px 55px -15px rgba(15, 23, 42, 0.16),
+    0 8px 18px -6px rgba(15, 23, 42, 0.08);
 }
 
-/* Lingkaran Avatar RPL */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.avatar-wrapper {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 18px;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  box-shadow: 0 10px 24px -6px rgba(21, 128, 61, 0.45);
+}
+
 .avatar {
-    width: 84px;
-    height: 84px;
-    margin: 0 auto 20px;
-    background: linear-gradient(135deg, #0d9488, #059669);
-    color: #ffffff;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 10px 20px rgba(13, 148, 136, 0.3);
-    border: 4px solid #ffffff;
-    transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #166534, #14532d);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border: 3px solid #ffffff;
 }
 
-.kartu:hover .avatar {
-    transform: scale(1.06) rotate(3deg);
-}
-
-/* Nama Siswa */
 h1 {
-    font-size: 24px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 8px;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
 }
 
-/* Label Jurusan (Dibuat seperti badge/pill modern) */
 .peran {
-    display: inline-block;
-    background-color: #ccfbf1;
-    color: #0f766e;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 50px;
-    margin-bottom: 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 14px;
 }
 
-/* Deskripsi Singkat */
-p {
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: #475569;
-    margin-bottom: 26px;
+.deskripsi {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 20px;
 }
 
-/* Tombol Interaktif */
-#tombolSalam {
-    background: linear-gradient(135deg, #0d9488, #059669);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px 28px;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    box-shadow: 0 6px 15px rgba(13, 148, 136, 0.3);
-    transition: all 0.25s ease;
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
 }
 
-#tombolSalam:hover {
-    background: linear-gradient(135deg, #0f766e, #047857);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4);
+.skills span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 5px 11px;
+  border-radius: 8px;
 }
 
-#tombolSalam:active {
-    transform: translateY(0);
+.tombol {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  cursor: pointer;
+  box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-/* Teks Pesan yang Muncul Setelah Tombol Diklik */
-#pesan {
-    margin-top: 18px;
-    margin-bottom: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: #0f766e;
-    min-height: 20px;
+.tombol:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 22px -6px rgba(21, 128, 61, 0.65);
+}
+
+.tombol:active {
+  transform: translateY(0);
+}
+
+.pesan {
+  margin-top: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: transparent;
+  border-radius: 10px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.pesan.tampil {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--primary-light);
+  max-height: 120px;
+  opacity: 1;
 }
