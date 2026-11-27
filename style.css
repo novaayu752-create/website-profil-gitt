@@ -1,7 +1,7 @@
 :root {
-  --bg-dark: #090d16;
-  --card-bg: rgba(17, 24, 39, 0.78);
-  --card-border: rgba(255, 255, 255, 0.12);
+  --bg-dark: #070b14;
+  --card-bg: rgba(15, 23, 42, 0.82);
+  --card-border: rgba(255, 255, 255, 0.14);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --cyan: #06b6d4;
@@ -22,69 +22,208 @@ body {
   padding: 24px;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   color: var(--text-main);
-  background-color: var(--bg-dark);
+  background: radial-gradient(circle at top, #131b3a 0%, var(--bg-dark) 70%);
   position: relative;
   overflow: hidden;
 }
 
-/* Pola grid futuristik */
+/* 1. Pola grid dengan titik persimpangan terang */
 .bg-grid {
   position: fixed;
   inset: 0;
   background-image:
+    radial-gradient(rgba(56, 189, 248, 0.25) 1px, transparent 1px),
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
   z-index: 0;
   pointer-events: none;
 }
 
-/* Bola cahaya neon melayang */
+/* 2. Taburan bintang berkelip */
+.bg-stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #38bdf8, transparent),
+    radial-gradient(2px 2px at 28% 72%, #f472b6, transparent),
+    radial-gradient(2.5px 2.5px at 82% 24%, #a78bfa, transparent),
+    radial-gradient(2px 2px at 74% 80%, #34d399, transparent),
+    radial-gradient(1.5px 1.5px at 45% 12%, #ffffff, transparent),
+    radial-gradient(2px 2px at 90% 55%, #38bdf8, transparent),
+    radial-gradient(1.5px 1.5px at 18% 48%, #fde047, transparent),
+    radial-gradient(2px 2px at 62% 88%, #c084fc, transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+/* 3. Bola cahaya neon */
 .bg-orb {
   position: fixed;
   border-radius: 50%;
   filter: blur(85px);
   z-index: 0;
   pointer-events: none;
-  animation: floatOrb 9s ease-in-out infinite alternate;
+  animation: floatOrb 8s ease-in-out infinite alternate;
 }
 
 .orb-1 {
-  width: 300px;
-  height: 300px;
-  background: rgba(139, 92, 246, 0.45);
-  top: -60px;
-  left: 10%;
+  width: 340px;
+  height: 340px;
+  background: rgba(139, 92, 246, 0.5);
+  top: -70px;
+  left: 6%;
 }
 
 .orb-2 {
-  width: 320px;
-  height: 320px;
-  background: rgba(6, 182, 212, 0.38);
-  bottom: -80px;
-  right: 10%;
+  width: 360px;
+  height: 360px;
+  background: rgba(6, 182, 212, 0.45);
+  bottom: -90px;
+  right: 6%;
   animation-delay: -3s;
 }
 
 .orb-3 {
-  width: 240px;
-  height: 240px;
-  background: rgba(236, 72, 153, 0.32);
-  top: 45%;
-  left: -60px;
+  width: 260px;
+  height: 260px;
+  background: rgba(236, 72, 153, 0.38);
+  top: 55%;
+  left: -40px;
   animation-delay: -5s;
+}
+
+.orb-4 {
+  width: 250px;
+  height: 250px;
+  background: rgba(59, 130, 246, 0.35);
+  top: 12%;
+  right: 8%;
+  animation-delay: -2s;
 }
 
 @keyframes floatOrb {
   0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(25px, -25px) scale(1.1); }
+  100% { transform: translate(30px, -25px) scale(1.12); }
+}
+
+/* 4. Cincin orbit berputar di belakang kartu */
+.orbit-ring {
+  position: fixed;
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 163, 184, 0.16);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ring-1 {
+  width: 580px;
+  height: 580px;
+  animation: spinSlow 45s linear infinite;
+}
+
+.ring-2 {
+  width: 780px;
+  height: 780px;
+  border-style: dotted;
+  border-color: rgba(56, 189, 248, 0.18);
+  animation: spinSlow 70s linear infinite reverse;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 5. Sinar cahaya melintas */
+.meteor {
+  position: fixed;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.9), transparent);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(-35deg);
+  animation: shoot 6s linear infinite;
+}
+
+.meteor-1 { top: 18%; left: 75%; animation-delay: 0s; }
+.meteor-2 { top: 65%; left: 85%; animation-delay: 2.5s; }
+.meteor-3 { top: 25%; left: 30%; animation-delay: 4.2s; }
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  45% {
+    opacity: 0;
+    transform: translate(-320px, 220px) rotate(-35deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 6. Simbol kode & Git melayang */
+.floating-symbols {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sym {
+  position: absolute;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
+  animation: bobbing 6s ease-in-out infinite alternate;
+}
+
+.s1 { top: 10%; left: 10%; color: #fb923c; animation-delay: 0s; }
+.s2 { top: 16%; right: 12%; color: #f472b6; animation-delay: -1.2s; }
+.s3 { top: 34%; left: 7%; color: #38bdf8; animation-delay: -2.4s; }
+.s4 { top: 42%; right: 8%; color: #facc15; animation-delay: -0.8s; }
+.s5 { bottom: 26%; left: 9%; color: #c084fc; animation-delay: -3.1s; }
+.s6 { bottom: 14%; left: 22%; color: #fb923c; animation-delay: -1.7s; }
+.s7 { bottom: 22%; right: 11%; color: #4ade80; animation-delay: -2.9s; }
+.s8 { bottom: 10%; right: 24%; color: #38bdf8; animation-delay: -0.5s; }
+.s9 { top: 7%; left: 46%; color: #a78bfa; animation-delay: -3.8s; }
+.s10 { bottom: 7%; left: 47%; color: #f472b6; animation-delay: -2.1s; }
+
+@keyframes bobbing {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  100% { transform: translateY(-14px) rotate(2deg); }
+}
+
+/* Sembunyikan sebagian simbol di layar HP agar tidak menumpuk dengan kartu */
+@media (max-width: 768px) {
+  .s3, .s4, .s5, .s7 {
+    display: none;
+  }
 }
 
 /* Kartu utama */
 .kartu {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: 430px;
   background: var(--card-bg);
@@ -94,16 +233,16 @@ body {
   border-radius: 26px;
   overflow: hidden;
   box-shadow:
-    0 25px 60px -15px rgba(0, 0, 0, 0.7),
-    0 0 30px rgba(139, 92, 246, 0.18);
+    0 25px 60px -15px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(139, 92, 246, 0.22);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .kartu:hover {
   transform: translateY(-5px);
   box-shadow:
-    0 30px 70px -15px rgba(0, 0, 0, 0.8),
-    0 0 40px rgba(6, 182, 212, 0.28);
+    0 30px 70px -15px rgba(0, 0, 0, 0.85),
+    0 0 45px rgba(6, 182, 212, 0.32);
 }
 
 /* Banner header */
