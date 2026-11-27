@@ -1,6 +1,5 @@
 const tombolSalam = document.getElementById("tombolSalam");
 const pesan = document.getElementById("pesan");
-const jumlahSapaEl = document.getElementById("jumlahSapa");
 
 const daftarSapaan = [
   "Halo! Selamat datang di halaman profil RPL! 🚀",
@@ -11,7 +10,6 @@ const daftarSapaan = [
 
 const ikonPartikel = ["🚀", "✨", "💻", "⚡", "🔥", "🎉"];
 let indeks = 0;
-let totalKlik = 0;
 
 function luncurkanPartikel(x, y) {
   for (let i = 0; i < 8; i++) {
@@ -32,9 +30,6 @@ function luncurkanPartikel(x, y) {
 }
 
 tombolSalam.addEventListener("click", (e) => {
-  totalKlik++;
-  jumlahSapaEl.textContent = totalKlik;
-
   pesan.textContent = daftarSapaan[indeks];
   pesan.classList.add("tampil");
   indeks = (indeks + 1) % daftarSapaan.length;
