@@ -1,13 +1,12 @@
 :root {
-  --bg-start: #ecfdf5;
-  --bg-end: #eff6ff;
-  --card-bg: rgba(255, 255, 255, 0.92);
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --primary: #15803d;
-  --primary-dark: #166534;
-  --primary-light: #dcfce7;
-  --border-soft: rgba(15, 23, 42, 0.08);
+  --bg-dark: #090d16;
+  --card-bg: rgba(17, 24, 39, 0.78);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --cyan: #06b6d4;
+  --violet: #8b5cf6;
+  --pink: #ec4899;
 }
 
 * {
@@ -21,180 +20,345 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   color: var(--text-main);
-  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-color: var(--bg-dark);
   position: relative;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
-/* Dekorasi cahaya latar belakang */
-.bg-orb {
+/* Pola grid futuristik */
+.bg-grid {
   position: fixed;
-  border-radius: 50%;
-  filter: blur(80px);
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
   z-index: 0;
   pointer-events: none;
 }
 
+/* Bola cahaya neon melayang */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(85px);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatOrb 9s ease-in-out infinite alternate;
+}
+
 .orb-1 {
-  width: 320px;
-  height: 320px;
-  background: rgba(34, 197, 94, 0.22);
-  top: -80px;
-  left: -80px;
+  width: 300px;
+  height: 300px;
+  background: rgba(139, 92, 246, 0.45);
+  top: -60px;
+  left: 10%;
 }
 
 .orb-2 {
-  width: 360px;
-  height: 360px;
-  background: rgba(59, 130, 246, 0.18);
-  bottom: -100px;
-  right: -100px;
+  width: 320px;
+  height: 320px;
+  background: rgba(6, 182, 212, 0.38);
+  bottom: -80px;
+  right: 10%;
+  animation-delay: -3s;
 }
 
+.orb-3 {
+  width: 240px;
+  height: 240px;
+  background: rgba(236, 72, 153, 0.32);
+  top: 45%;
+  left: -60px;
+  animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(25px, -25px) scale(1.1); }
+}
+
+/* Kartu utama */
 .kartu {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-soft);
-  border-radius: 24px;
-  padding: 36px 28px;
-  text-align: center;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  border-radius: 26px;
+  overflow: hidden;
   box-shadow:
-    0 20px 45px -15px rgba(15, 23, 42, 0.12),
-    0 4px 12px -4px rgba(15, 23, 42, 0.05);
+    0 25px 60px -15px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(139, 92, 246, 0.18);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .kartu:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow:
-    0 26px 55px -15px rgba(15, 23, 42, 0.16),
-    0 8px 18px -6px rgba(15, 23, 42, 0.08);
+    0 30px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(6, 182, 212, 0.28);
 }
 
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
+/* Banner header */
+.banner {
+  height: 112px;
+  padding: 16px 20px;
+  background: linear-gradient(120deg, #4f46e5, #9333ea, #ec4899, #06b6d4);
+  background-size: 250% 250%;
+  animation: gradientShift 8s ease infinite;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--primary);
-  background: var(--primary-light);
-  padding: 6px 12px;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  padding: 5px 12px;
   border-radius: 999px;
-  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.avatar-wrapper {
-  width: 92px;
-  height: 92px;
-  margin: 0 auto 18px;
-  padding: 4px;
+.dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #22c55e, #15803d);
-  box-shadow: 0 10px 24px -6px rgba(21, 128, 61, 0.45);
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.kode-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.45);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Avatar */
+.avatar-section {
+  margin-top: -48px;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(from 0deg, #06b6d4, #8b5cf6, #ec4899, #06b6d4);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
 }
 
 .avatar {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(145deg, #166534, #14532d);
-  color: #ffffff;
+  background: #0f172a;
+  border: 3px solid #111827;
   display: grid;
   place-items: center;
+  font-family: "JetBrains Mono", monospace;
   font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  border: 3px solid #ffffff;
+  font-weight: 700;
+  background-image: linear-gradient(135deg, #1e1b4b, #0f172a);
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* Isi kartu */
+.konten {
+  padding: 18px 26px 30px;
+  text-align: center;
 }
 
 h1 {
   font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
+  background: linear-gradient(to right, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .peran {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 14px;
+  color: #38bdf8;
+  margin-bottom: 12px;
 }
 
 .deskripsi {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text-muted);
   margin-bottom: 20px;
 }
 
+/* Statistik mini */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 8px;
+}
+
+.stat-num {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Badge skill berwarna */
 .skills {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .skills span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #334155;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 700;
   padding: 5px 11px;
-  border-radius: 8px;
+  border-radius: 999px;
 }
 
+.tag-html {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.tag-css {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+}
+
+.tag-js {
+  color: #fde047;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+}
+
+.tag-git {
+  color: #f0abfc;
+  background: rgba(217, 70, 239, 0.16);
+  border: 1px solid rgba(217, 70, 239, 0.35);
+}
+
+/* Tombol neon */
 .tombol {
   width: 100%;
   border: none;
-  border-radius: 12px;
-  padding: 13px 20px;
+  border-radius: 14px;
+  padding: 14px 20px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: linear-gradient(135deg, #06b6d4, #6366f1, #ec4899);
+  background-size: 200% 200%;
   cursor: pointer;
-  box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.55);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  box-shadow: 0 10px 25px -6px rgba(99, 102, 241, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
 }
 
 .tombol:hover {
   transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow: 0 12px 22px -6px rgba(21, 128, 61, 0.65);
+  background-position: 100% 50%;
+  box-shadow: 0 14px 30px -6px rgba(236, 72, 153, 0.65);
 }
 
 .tombol:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
+/* Kotak pesan sapaan */
 .pesan {
   margin-top: 0;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--primary-dark);
-  background: transparent;
-  border-radius: 10px;
+  color: #e0f2fe;
+  border-radius: 12px;
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.35s ease;
 }
 
 .pesan.tampil {
   margin-top: 14px;
-  padding: 10px 14px;
-  background: var(--primary-light);
+  padding: 12px 14px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   max-height: 120px;
   opacity: 1;
+}
+
+/* Partikel melayang saat diklik */
+.partikel {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.25rem;
+  z-index: 99;
+  animation: terbang 1s ease-out forwards;
+}
+
+@keyframes terbang {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(25deg);
+  }
 }

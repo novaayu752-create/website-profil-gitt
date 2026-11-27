@@ -7,39 +7,71 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Latar belakang grid & cahaya bergerak -->
+  <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
 
   <main class="kartu">
-    <span class="badge">Rekayasa Perangkat Lunak</span>
-
-    <div class="avatar-wrapper">
-      <div class="avatar">RPL</div>
+    <!-- Banner atas kartu -->
+    <div class="banner">
+      <span class="status-pill">
+        <span class="dot"></span> Aktif Ngoding
+      </span>
+      <span class="kode-tag"><RPL /></span>
     </div>
 
-    <h1>Nama Siswa</h1>
-    <p class="peran">Peserta Didik Rekayasa Perangkat Lunak</p>
-    <p class="deskripsi">
-      Saya sedang belajar membuat website dan menggunakan Git untuk mengelola versi kode dengan rapi.
-    </p>
-
-    <div class="skills">
-      <span>HTML & CSS</span>
-      <span>JavaScript</span>
-      <span>Git & GitHub</span>
+    <!-- Avatar dengan ring berputar -->
+    <div class="avatar-section">
+      <div class="avatar-ring">
+        <div class="avatar">RPL</div>
+      </div>
     </div>
 
-    <button type="button" id="tombolSalam" class="tombol">
-      Klik untuk menyapa
-    </button>
+    <div class="konten">
+      <h1>Nama Siswa</h1>
+      <p class="peran">Peserta Didik Rekayasa Perangkat Lunak</p>
+      <p class="deskripsi">
+        Saya sedang belajar membangun website interaktif, eksplorasi UI modern, dan mengelola kode menggunakan Git.
+      </p>
 
-    <p id="pesan" class="pesan" role="status" aria-live="polite"></p>
+      <!-- Statistik mini -->
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Bahasa</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="jumlahSapa">0</span>
+          <span class="stat-label">Sapaan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Semangat</span>
+        </div>
+      </div>
+
+      <!-- Tag keahlian warna-warni -->
+      <div class="skills">
+        <span class="tag-html">HTML5</span>
+        <span class="tag-css">CSS3</span>
+        <span class="tag-js">JavaScript</span>
+        <span class="tag-git">Git & GitHub</span>
+      </div>
+
+      <button type="button" id="tombolSalam" class="tombol">
+        <span>✨ Klik untuk menyapa</span>
+      </button>
+
+      <p id="pesan" class="pesan" role="status" aria-live="polite"></p>
+    </div>
   </main>
 
   <script src="script.js"></script>
